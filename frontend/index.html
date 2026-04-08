@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1DownWhisper - Anonymous Chat</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- LANDING PAGE VIEW -->
+    <main id="landingView" class="page-view landing-container">
+        <div class="landing-content">
+            <div class="brand-hero">
+                <div class="logo-glow"></div>
+                <h1>1DownWhisper</h1>
+            </div>
+            
+            <h2 class="tagline">Talk to strangers freely, safely, and privately</h2>
+            
+            <div class="preferences-card glass-panel">
+                <div class="pref-row">
+                    <label>I am:</label>
+                    <div class="radio-group" id="myGender">
+                        <button class="radio-btn active" data-val="Prefer not to say">Secret</button>
+                        <button class="radio-btn" data-val="Male">Male</button>
+                        <button class="radio-btn" data-val="Female">Female</button>
+                    </div>
+                </div>
+
+                <div class="pref-row">
+                    <label>Looking for:</label>
+                    <div class="radio-group" id="matchGender">
+                        <button class="radio-btn active" data-val="Any">Any</button>
+                        <button class="radio-btn" data-val="Male">Male</button>
+                        <button class="radio-btn" data-val="Female">Female</button>
+                    </div>
+                </div>
+
+                <div class="pref-row">
+                    <label>Intent:</label>
+                    <div class="radio-group" id="intent">
+                        <button class="radio-btn active" data-val="Chat">Chat</button>
+                        <button class="radio-btn" data-val="Friends">Friends</button>
+                        <button class="radio-btn" data-val="Dating">Dating</button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="startBtn" class="primary-btn glow-effect">Start Chatting</button>
+
+            <div class="privacy-note">
+                <span class="lock-icon">🔒</span> Fully anonymous • End-to-end encrypted
+            </div>
+        </div>
+    </main>
+
+    <!-- CHAT PAGE VIEW (Controlled by app.js class toggles) -->
+    <!-- app.js removes 'hidden' from #chatInterface when searching -->
+    <main id="chatInterface" class="page-view chat-container hidden">
+        <div class="chat-glass-panel">
+            <header class="chat-header">
+                <div class="header-status">
+                    <div class="status-indicator"></div>
+                    <span id="matchStatusText">Connected to Stranger</span>
+                    <div id="loadingSpinner" class="spinner hidden"></div>
+                </div>
+                
+                <div class="security-badge hidden" id="e2eBadge">
+                    <span class="lock-icon">🔒</span> Encrypted
+                </div>
+            </header>
+
+            <div id="chatArea" class="chat-area">
+                <div class="system-message" id="welcomeMsg">Welcome to 1DownWhisper. Finding a match...</div>
+            </div>
+
+            <div id="typingIndicator" class="typing-indicator hidden">
+                Stranger is typing<span class="dots">...</span>
+            </div>
+
+            <footer class="chat-footer">
+                <button id="reportBtn" class="action-btn report-btn hidden" title="Report">🚩</button>
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Type your message..." disabled autocomplete="off">
+                </div>
+                <button id="sendBtn" class="action-btn send-btn" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" class="send-icon"><path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button id="nextBtn" class="next-btn" disabled>Next</button>
+            </footer>
+        </div>
+    </main>
+
+    <script src="/static/js/crypto.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

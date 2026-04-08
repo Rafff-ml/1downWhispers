@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1DownWhisper - Chat</title>
+    <!-- Standalone chat HTML as requested -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="page-view chat-container">
+        <div class="chat-glass-panel">
+            <header class="chat-header">
+                <div class="header-status">
+                    <div class="status-indicator"></div>
+                    <span id="matchStatusText">Connected to Stranger</span>
+                    <div id="loadingSpinner" class="spinner hidden"></div>
+                </div>
+                
+                <div class="security-badge">
+                    <span class="lock-icon">🔒</span> Encrypted
+                </div>
+            </header>
+
+            <div id="chatArea" class="chat-area">
+                <div class="system-message">You are now matched. Say hi!</div>
+                <div class="message msg-left">
+                    Hello there!
+                    <div class="message-time">22:40</div>
+                </div>
+                <div class="message msg-right">
+                    Hey! How are you doing?
+                    <div class="message-time">22:41</div>
+                </div>
+            </div>
+
+            <div id="typingIndicator" class="typing-indicator hidden">
+                Stranger is typing<span class="dots">...</span>
+            </div>
+
+            <footer class="chat-footer">
+                <button id="reportBtn" class="action-btn report-btn hidden" title="Report">🚩</button>
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Type your message..." autocomplete="off">
+                </div>
+                <button id="sendBtn" class="action-btn send-btn">
+                    <svg viewBox="0 0 24 24" fill="none" class="send-icon"><path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button id="nextBtn" class="next-btn">Next</button>
+            </footer>
+        </div>
+    </main>
+</body>
+</html>
